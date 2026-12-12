@@ -36,3 +36,7 @@ cursor.execute("""
 
 conn.commit()
 conn.close()
+
+def conectar():
+    conn = sqlite3.connect("stockflow.db")
+    return conn
