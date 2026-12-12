@@ -28,3 +28,16 @@ def cadastrar_produtos(self):
 
     conn.close()
 
+def listar_produtos(self):
+    conn = conectar()
+    cursor = conn.cursor()
+
+    print("===== Produtos =====")
+
+    cursor.execute("""
+        SELECT * FROM produtos
+        """)
+
+    conn.commit()
+    conn.close()
+
