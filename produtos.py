@@ -1,121 +1,122 @@
 from database import conectar
 
-def __init__(self, id, nome, preco, categoria, quantidade):
-    self.id = id
-    self.nome = nome
-    self.preco = preco
-    self.categoria = categoria
-    self.quantidade = quantidade
+class Produtos:
 
-def cadastrar_produtos(self):
-    conn = conectar()
-    cursor = conn.cursor()
+    def __init__(self, id, nome, preco, categoria, quantidade):
+        self.id = id
+        self.nome = nome
+        self.preco = preco
+        self.categoria = categoria
+        self.quantidade = quantidade
 
-    print("===== Cadastrar Produto =====")
-    nome = input("Digite o nome do produto: ")
-    preco = float(input("Digite o preço do produto: "))
-    categoria = int(input("Digite a categoria do produto: "))
-    quantidade = int(input("Digite a quantidade disponível: "))
+    def cadastrar_produtos(self):
+        conn = conectar()
+        cursor = conn.cursor()
 
-    cursor.execute("""
-        INSERT INTO produtos (nome, preco, categoria, quantidade)
-        VALUES (?, ?, ?, ?)
-        """, (nome, preco, categoria, quantidade))
+        print("===== Cadastrar Produto =====")
+        nome = input("Digite o nome do produto: ")
+        preco = float(input("Digite o preço do produto: "))
+        categoria = int(input("Digite a categoria do produto: "))
+        quantidade = int(input("Digite a quantidade disponível: "))
 
-    conn.commit()
+        cursor.execute("""
+            INSERT INTO produtos (nome, preco, categoria, quantidade)
+            VALUES (?, ?, ?, ?)
+            """, (nome, preco, categoria, quantidade))
 
-    print("Produto cadastrado com sucesso!")
+        conn.commit()
 
-    conn.close()
+        print("Produto cadastrado com sucesso!")
 
-def listar_produtos(self):
-    conn = conectar()
-    cursor = conn.cursor()
+        conn.close()
 
-    print("===== Produtos =====")
+    def listar_produtos(self):
+        conn = conectar()
+        cursor = conn.cursor()
 
-    cursor.execute("""
-        SELECT * FROM produtos
-        """)
+        print("===== Produtos =====")
 
-    produtos = cursor.fetchall()
+        cursor.execute("""
+            SELECT * FROM produtos
+            """)
 
-    for produto in produtos:
+        produtos = cursor.fetchall()
+
+        for produto in produtos:
+            print(produto)
+
+        conn.close()
+
+    def buscar_por_id(self):
+        conn = conectar()     
+        cursor = conn.cursor()
+
+        print("===== Busca por ID =====")
+        id = int(input("Digite o ID do produto que quer buscar: "))
+
+        cursor.execute("""
+            SELECT * FROM produtos
+            WHERE id = ?
+            """, (id,))
+
+        produto = cursor.fetchone()
         print(produto)
 
-    conn.commit()
-    conn.close()
+        conn.commit()
+        conn.close()
 
-def buscar_por_id(self):
-    conn = conectar()     
-    cursor = conn.cursor()
+    def atualizar_preco(self):
+        conn = conectar()     
+        cursor = conn.cursor()
 
-    print("===== Busca por ID =====")
-    id = int(input("Digite o ID do produto que quer buscar: "))
+        print("===== Atualizar Preço =====")
+        id = int(input("Digite o ID do produto que quer atualizar o preço: "))
+        preco = float(input("Digite o novo preço: "))
 
-    cursor.execute("""
-        SELECT * FROM produtos
-        WHERE id = ?
-        """, (id))
+        cursor.execute("""
+            UPDATE produtos SET preco = ?
+            WHERE id = ?
+            """, (preco, id))
 
-    produto = cursor.fetchone()
-    print(produto)
+        conn.commit()
 
-    conn.commit()
-    conn.close()
+        print("Preço atualizado com sucesso!")
 
-def atualizar_preco(self):
-    conn = conectar()     
-    cursor = conn.cursor()
+        conn.close()
 
-    print("===== Atualizar Preço =====")
-    id = int(input("Digite o ID do produto que quer atualizar o preço: "))
-    preco = float(input("Digite o novo preço: "))
+    def atualizar_estoque(self):
+        conn = conectar()     
+        cursor = conn.cursor()
 
-    cursor.execute("""
-        UPDATE produtos SET preco = ?
-        WHERE id = ?
-        """, (preco, id))
+        print("===== Atualizar Estoque =====")
+        id = int(input("Digite o ID do produto que quer atualizar o estoque: "))
+        estoque = int(input("Digite o novo estoque: "))
 
-    conn.commit()
+        cursor.execute("""
+            UPDATE produtos SET quantidade = ?
+            WHERE id = ?
+            """, (estoque, id))
 
-    print("Preço atualizado com sucesso!")
+        conn.commit()
 
-    conn.close()
+        print("Estoque atualizado com sucesso!")
 
-def atualizar_estoque(self):
-    conn = conectar()     
-    cursor = conn.cursor()
+        conn.close()
 
-    print("===== Atualizar Estoque =====")
-    id = int(input("Digite o ID do produto que quer atualizar o estoque: "))
-    estoque = int(input("Digite o novo estoque: "))
+    def excluir_produto(self):
+        conn = conectar()     
+        cursor = conn.cursor()
 
-    cursor.execute("""
-        UPDATE produtos SET quantidade = ?
-        WHERE id = ?
-        """, (estoque, id))
+        print("===== Excluir Produto =====")
+        id = int(input("Digite o ID do produto que quer atualizar o estoque: "))
 
-    conn.commit()
+        cursor.execute("""                      
+            DELETE FROM produtos
+            WHERE id = ?                        
+            """, (id,))    
+                    
+        conn.commit()            
 
-    print("Estoque atualizado com sucesso!")
+        print("Produto Excluido!")
 
-    conn.close()
-
-def excluir_produto(self):
-    conn = conectar()     
-    cursor = conn.cursor()
-
-    print("===== Excluir Produto =====")
-    id = int(input("Digite o ID do produto que quer atualizar o estoque: "))
-
-    cursor.execute("""                      
-        DELETE * FROM produtos
-        WHERE id = ?                        
-        """, (id))    
-                 
-    conn.commit()            
-
-    print("Produto Excluido!")
-
-    conn.close()                            
+        conn.close()                            

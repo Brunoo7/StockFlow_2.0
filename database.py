@@ -39,4 +39,5 @@ conn.close()
 
 def conectar():
     conn = sqlite3.connect("stockflow.db")
+    conn.execute("PRAGMA foreign_keys = ON")
     return conn
