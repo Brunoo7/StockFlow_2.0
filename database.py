@@ -18,6 +18,7 @@ cursor.execute("""
         id INTEGER PRIMARY KEY,
         nome TEXT,
         preco REAL,
+        categoria TEXT,
         quantidade INTEGER
     )
     """)
