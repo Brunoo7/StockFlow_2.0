@@ -89,7 +89,7 @@ def atualizar_estoque(self):
 
     print("===== Atualizar Estoque =====")
     id = int(input("Digite o ID do produto que quer atualizar o estoque: "))
-    estoque = float(input("Digite o novo estoque: "))
+    estoque = int(input("Digite o novo estoque: "))
 
     cursor.execute("""
         UPDATE produtos SET quantidade = ?
@@ -101,3 +101,21 @@ def atualizar_estoque(self):
     print("Estoque atualizado com sucesso!")
 
     conn.close()
+
+def excluir_produto(self):
+    conn = conectar()     
+    cursor = conn.cursor()
+
+    print("===== Excluir Produto =====")
+    id = int(input("Digite o ID do produto que quer atualizar o estoque: "))
+
+    cursor.execute("""                      
+        DELETE * FROM produtos
+        WHERE id = ?                        
+        """, (id))    
+                 
+    conn.commit()            
+
+    print("Produto Excluido!")
+
+    conn.close()                            
