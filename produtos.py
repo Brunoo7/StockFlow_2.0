@@ -48,23 +48,34 @@ class Produtos:
         conn.close()
 
     def buscar_por_id(self):
-        conn = conectar()     
+        conn = conectar()
         cursor = conn.cursor()
-
+    
         print("===== Busca por ID =====")
-        id = int(input("Digite o ID do produto que quer buscar: "))
-
+        id_produto = int(input("Digite o ID do produto que quer buscar: "))
+    
         cursor.execute("""
             SELECT * FROM produtos
             WHERE id = ?
-            """, (id,))
-
+            """, (id_produto,))
+    
         produto = cursor.fetchone()
-        print(produto)
-
-        conn.commit()
+    
+        if produto:
+            produto = Produtos(*produto)
+    
+            print(f"""
+            ID: {produto.id}
+            Nome: {produto.nome}
+            Preço: R$ {produto.preco:.2f}
+            Categoria: {produto.categoria}
+            Quantidade: {produto.quantidade}
+            """)
+        else:
+            print("Produto não encontrado.")
+    
         conn.close()
-
+    
     def atualizar_preco(self):
         conn = conectar()     
         cursor = conn.cursor()
