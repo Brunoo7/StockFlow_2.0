@@ -2,7 +2,7 @@ from database import conectar
 
 class Produtos:
 
-    def __init__(self, id, nome, preco, categoria, quantidade):
+    def __init__(self, id=None, nome=None, preco=None, categoria=None, quantidade=None):
         self.id = id
         self.nome = nome
         self.preco = preco
@@ -50,20 +50,20 @@ class Produtos:
     def buscar_por_id(self):
         conn = conectar()
         cursor = conn.cursor()
-    
+
         print("===== Busca por ID =====")
         id_produto = int(input("Digite o ID do produto que quer buscar: "))
-    
+
         cursor.execute("""
             SELECT * FROM produtos
             WHERE id = ?
             """, (id_produto,))
-    
+
         produto = cursor.fetchone()
-    
+
         if produto:
             produto = Produtos(*produto)
-    
+
             print(f"""
             ID: {produto.id}
             Nome: {produto.nome}
@@ -73,9 +73,9 @@ class Produtos:
             """)
         else:
             print("Produto não encontrado.")
-    
+
         conn.close()
-    
+
     def atualizar_preco(self):
         conn = conectar()     
         cursor = conn.cursor()

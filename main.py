@@ -7,7 +7,7 @@ def menu():
     while opcao !=7:
 
         try:
-            print("\n======ARMAZEM======")
+            print("\n====== ARMAZÉM ======")
             print("1 - Cadastrar Produto")
             print("2 - Listar Produtos")
             print("3 - Buscar Produto Pelo ID")
