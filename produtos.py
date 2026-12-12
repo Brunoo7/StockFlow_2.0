@@ -38,6 +38,28 @@ def listar_produtos(self):
         SELECT * FROM produtos
         """)
 
+    produtos = cursor.fetchall()
+
+    for produto in produtos:
+        print(produto)
+
     conn.commit()
     conn.close()
 
+def buscar_por_id(self):
+    conn = conectar()     
+    cursor = conn.cursor()
+
+    print("===== Busca por ID =====")
+    id = int(input("Digite o ID do produto que quer buscar: "))
+
+    cursor.execute("""
+        SELECT * FROM produtos
+        WHERE id = ?
+        """, (id))
+
+    produto = cursor.fetchone()
+    print(produto)
+
+    conn.commit()
+    conn.close() 
