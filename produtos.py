@@ -82,3 +82,22 @@ def atualizar_preco(self):
     print("Preço atualizado com sucesso!")
 
     conn.close()
+
+def atualizar_estoque(self):
+    conn = conectar()     
+    cursor = conn.cursor()
+
+    print("===== Atualizar Estoque =====")
+    id = int(input("Digite o ID do produto que quer atualizar o estoque: "))
+    estoque = float(input("Digite o novo estoque: "))
+
+    cursor.execute("""
+        UPDATE produtos SET quantidade = ?
+        WHERE id = ?
+        """, (estoque, id))
+
+    conn.commit()
+
+    print("Estoque atualizado com sucesso!")
+
+    conn.close()
