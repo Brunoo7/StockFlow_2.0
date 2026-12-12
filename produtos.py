@@ -62,4 +62,23 @@ def buscar_por_id(self):
     print(produto)
 
     conn.commit()
-    conn.close() 
+    conn.close()
+
+def atualizar_preco(self):
+    conn = conectar()     
+    cursor = conn.cursor()
+
+    print("===== Atualizar Preço =====")
+    id = int(input("Digite o ID do produto que quer atualizar o preço: "))
+    preco = float(input("Digite o novo preço: "))
+
+    cursor.execute("""
+        UPDATE produtos SET preco = ?
+        WHERE id = ?
+        """, (preco, id))
+
+    conn.commit()
+
+    print("Preço atualizado com sucesso!")
+
+    conn.close()
