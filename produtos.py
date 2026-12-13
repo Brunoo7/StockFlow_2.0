@@ -165,7 +165,16 @@ class Produtos:
         cursor = conn.cursor()
 
         print("===== Excluir Produto =====")
-        id = int(input("Digite o ID do produto que quer atualizar o estoque: "))
+        try:
+            id = int(input("Digite o ID do produto que quer atualizar o estoque: "))
+
+            if not id:
+                print("Digite um ID para continuar!")
+                return
+
+        except ValueError:
+            print("Digite um ID válido")
+            return
 
         cursor.execute("""                      
             DELETE FROM produtos
