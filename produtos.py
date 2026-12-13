@@ -11,239 +11,264 @@ class Produtos:
 
     def cadastrar_produtos(self):
         conn = conectar()
-        cursor = conn.cursor()
+        try:
+            cursor = conn.cursor()
 
-        print("===== Cadastrar Produto =====")
-        nome = input("Digite o nome do produto: ")
-        if not nome:
-            print("O nome não pode ficar vazio!")
-            return
+            print("===== Cadastrar Produto =====")
+            nome = input("Digite o nome do produto: ")
+            if not nome.strip():
+                print("O nome não pode ficar vazio!")
+                return
 
-        cursor.execute("""
-            SELECT id FROM produtos
-            WHERE nome = ? COLLATE NOCASE
-            """, (nome,))
+            cursor.execute("""
+                SELECT id FROM produtos
+                WHERE nome = ? COLLATE NOCASE
+                """, (nome,))
 
-        produto_existente = cursor.fetchone()
+            produto_existente = cursor.fetchone()
 
-        if produto_existente:
-            print("Esse produto já está cadastrado!")
+            if produto_existente:
+                print("Esse produto já está cadastrado!")
+                conn.close()
+                return
+
+            try:
+                preco = float(input("Digite o preço do produto: "))
+
+                if preco <= 0:
+                    print("O preço tem que ser maior que zero ")
+                    return
+
+            except ValueError:
+                print("Digite um preço válido!")
+                return
+
+            categoria = input("Digite a categoria do produto: ")
+            if not categoria.strip():
+                print("A categoria não pode ficar vazia!")
+                return
+
+            try:
+                quantidade = int(input("Digite a quantidade disponível: "))
+
+                if quantidade <= 0:
+                    print("A quantidade tem que ser maior que zero!")
+                    return
+            except ValueError:
+                print("Digite uma quantidade válida!")
+                return
+
+            cursor.execute("""
+                INSERT INTO produtos (nome, preco, categoria, quantidade)
+                VALUES (?, ?, ?, ?)
+                """, (nome, preco, categoria, quantidade))
+
+            conn.commit()
+
+            print("Produto cadastrado com sucesso!")
+
+        finally:
             conn.close()
-            return
-
-        try:
-            preco = float(input("Digite o preço do produto: "))
-
-            if preco < 0:
-                print("O preço tem que ser positivo! ")
-                return
-
-        except ValueError:
-            print("Digite um preço válido!")
-            return
-        
-        categoria = int(input("Digite a categoria do produto: "))
-        if not categoria:
-            print("A categoria não pode ficar vazia!")
-            return
-        try:
-            quantidade = int(input("Digite a quantidade disponível: "))
-
-            if quantidade <= 0:
-                print("A quantidade tem que ser maior que zero!")
-                return
-        except ValueError:
-            print("Digite uma quantidade válida!")
-            return
-        
-        cursor.execute("""
-            INSERT INTO produtos (nome, preco, categoria, quantidade)
-            VALUES (?, ?, ?, ?)
-            """, (nome, preco, categoria, quantidade))
-
-        conn.commit()
-
-        print("Produto cadastrado com sucesso!")
-
-        conn.close()
 
     def listar_produtos(self):
         conn = conectar()
-        cursor = conn.cursor()
+        try:
+            cursor = conn.cursor()
 
-        print("===== Produtos =====")
+            print("===== Produtos =====")
 
-        cursor.execute("""
-            SELECT * FROM produtos
-            """)
+            cursor.execute("""
+                SELECT * FROM produtos
+                """)
 
-        produtos = cursor.fetchall()
+            produtos = cursor.fetchall()
 
-        for produto in produtos:
-            print(produto)
+            for produto in produtos:
+                print(produto)
 
-        conn.close()
+        finally:
+            conn.close()
 
     def buscar_por_id(self):
         conn = conectar()
-        cursor = conn.cursor()
-
-        print("===== Busca por ID =====")
         try:
-            id_produto = int(input("Digite o ID do produto que quer buscar: "))
+            cursor = conn.cursor()
 
-            if not id_produto:
-                print("Digite um ID para continuar!")
+            print("===== Busca por ID =====")
+            try:
+                id_produto = int(input("Digite o ID do produto que quer buscar: "))
+
+                if not id_produto:
+                    print("Digite um ID para continuar!")
+                    return
+
+            except ValueError:
+                print("Digite um ID válido!")
                 return
-            
-        except ValueError:
-            print("Digite um ID válido!")
-            return
 
-        cursor.execute("""
-            SELECT * FROM produtos
-            WHERE id = ?
-            """, (id_produto,))
+            cursor.execute("""
+                SELECT * FROM produtos
+                WHERE id = ?
+                """, (id_produto,))
 
-        produto = cursor.fetchone()
+            produto = cursor.fetchone()
 
-        if produto:
-            produto = Produtos(*produto)
+            if produto:
+                produto = Produtos(*produto)
 
-            print(f"""
-            ID: {produto.id}
-            Nome: {produto.nome}
-            Preço: R$ {produto.preco:.2f}
-            Categoria: {produto.categoria}
-            Quantidade: {produto.quantidade}
-            """)
-        else:
-            print("Produto não encontrado.")
+                print(f"""
+                ID: {produto.id}
+                Nome: {produto.nome}
+                Preço: R$ {produto.preco:.2f}
+                Categoria: {produto.categoria}
+                Quantidade: {produto.quantidade}
+                """)
+            else:
+                print("Produto não encontrado.")
 
-        conn.close()
+        finally:
+            conn.close()
 
     def atualizar_preco(self):
-        conn = conectar()     
-        cursor = conn.cursor()
-
-        print("===== Atualizar Preço =====")
+        conn = conectar()
         try:
-            id = int(input("Digite o ID do produto que quer atualizar o preço: "))
+            cursor = conn.cursor()
 
-            if not id:
-                print("Digite um ID para continuar!")
+            print("===== Atualizar Preço =====")
+            try:
+                id = int(input("Digite o ID do produto que quer atualizar o preço: "))
+
+                if not id:
+                    print("Digite um ID para continuar!")
+                    return
+
+            except ValueError:
+                print("Digite um ID válido!")
                 return
 
-        except ValueError:
-            print("Digite um ID válido!")
-            return
-        
-        cursor.execute("""
-            SELECT id FROM produtos
-            WHERE id = ?
-            """, (id,))
+            cursor.execute("""
+                SELECT id FROM produtos
+                WHERE id = ?
+                """, (id,))
 
-        id_existente = cursor.fetchone()
+            id_existente = cursor.fetchone()
 
-        if not id_existente:
-            print("ID não encontrado")
+            if not id_existente:
+                print("ID não encontrado")
+                conn.close()
+                return
+
+            try:    
+                preco = float(input("Digite o novo preço: "))
+
+                if preco <= 0:
+                    print("O preço tem q ser maior que zero!")
+                    return
+
+            except ValueError:
+                print("Digite um preço válido!")
+                return
+
+            cursor.execute("""
+                UPDATE produtos SET preco = ?
+                WHERE id = ?
+                """, (preco, id))
+
+            conn.commit()
+
+            print("Preço atualizado com sucesso!")
+
+        finally:
             conn.close()
-            return
-
-        try:    
-            preco = float(input("Digite o novo preço: "))
-
-            if not preco:
-                print("Digite um preço para continuar!")
-                return
-
-        except ValueError:
-            print("Digite um preço válido!")
-            return
-
-        cursor.execute("""
-            UPDATE produtos SET preco = ?
-            WHERE id = ?
-            """, (preco, id))
-
-        conn.commit()
-
-        print("Preço atualizado com sucesso!")
-
-        conn.close()
 
     def atualizar_estoque(self):
-        conn = conectar()     
-        cursor = conn.cursor()
-
-        print("===== Atualizar Estoque =====")
+        conn = conectar()
         try:
-            id = int(input("Digite o ID do produto que quer atualizar o estoque: "))
+            cursor = conn.cursor()
 
-            if not id:
-                print("Digite um ID para continuar!")
+            print("===== Atualizar Estoque =====")
+            try:
+                id = int(input("Digite o ID do produto que quer atualizar o estoque: "))
+
+                if not id:
+                    print("Digite um ID para continuar!")
+                    return
+
+            except ValueError:
+                print("Digite um ID válido!")
                 return
 
-        except ValueError:
-            print("Digite um ID válido!")
-            return
-        
-        cursor.execute("""
-            SELECT id FROM produtos
-            WHERE id = ?
-            """, (id,))
+            cursor.execute("""
+                SELECT id FROM produtos
+                WHERE id = ?
+                """, (id,))
 
-        id_existente = cursor.fetchone()
+            id_existente = cursor.fetchone()
 
-        if not id_existente:
-            print("ID não encontrado")
+            if not id_existente:
+                print("ID não encontrado")
+                conn.close()
+                return
+            try:
+                estoque = int(input("Digite o novo estoque: "))
+
+                if estoque < 0:
+                    print("O estoque não pode ser zero!")
+                    return
+
+            except ValueError:
+                print("Digite um estoque válido!")
+                return
+
+            cursor.execute("""
+                UPDATE produtos SET quantidade = ?
+                WHERE id = ?
+                """, (estoque, id))
+
+            conn.commit()
+
+            print("Estoque atualizado com sucesso!")
+
+        finally:
             conn.close()
-            return
-        try:
-            estoque = int(input("Digite o novo estoque: "))
-
-            if not estoque:
-                print("Digite um estoque para continuar!")
-                return
-
-        except ValueError:
-            print("Digite um estoque válido!")
-            return
-
-        cursor.execute("""
-            UPDATE produtos SET quantidade = ?
-            WHERE id = ?
-            """, (estoque, id))
-
-        conn.commit()
-
-        print("Estoque atualizado com sucesso!")
-
-        conn.close()
 
     def excluir_produto(self):
-        conn = conectar()     
-        cursor = conn.cursor()
-
-        print("===== Excluir Produto =====")
+        conn = conectar()
         try:
-            id = int(input("Digite o ID do produto que quer atualizar o estoque: "))
+            cursor = conn.cursor()
 
-            if not id:
-                print("Digite um ID para continuar!")
+            print("===== Excluir Produto =====")
+            try:
+                id = int(input("Digite o ID do produto que quer atualizar o estoque: "))
+
+                if not id:
+                    print("Digite um ID para continuar!")
+                    return
+
+            except ValueError:
+                print("Digite um ID válido")
                 return
 
-        except ValueError:
-            print("Digite um ID válido")
-            return
+            cursor.execute("""
+                SELECT id FROM produtos
+                WHERE id = ?
+                """, (id,))
 
-        cursor.execute("""                      
-            DELETE FROM produtos
-            WHERE id = ?                        
-            """, (id,))    
-                    
-        conn.commit()            
+            produto_existente = cursor.fetchone()
 
-        print("Produto Excluido!")
+            if not produto_existente:
+                print("Produto não encontrado!")
+                conn.close()
+                return
 
-        conn.close()                            
+            cursor.execute("""                      
+                DELETE FROM produtos
+                WHERE id = ?                        
+                """, (id,))    
+
+            conn.commit()            
+
+            print("Produto Excluido!")
+
+        finally:
+            conn.close()
