@@ -15,10 +15,47 @@ class Produtos:
 
         print("===== Cadastrar Produto =====")
         nome = input("Digite o nome do produto: ")
-        preco = float(input("Digite o preço do produto: "))
-        categoria = int(input("Digite a categoria do produto: "))
-        quantidade = int(input("Digite a quantidade disponível: "))
+        if not nome:
+            print("O nome não pode ficar vazio!")
+            return
 
+        cursor.execute("""
+            SELECT id FROM produtos
+            WHERE nome = ? COLLATE NOCASE
+            """, (nome,))
+
+        produto_existente = cursor.fetchone()
+
+        if produto_existente:
+            print("Esse produto já está cadastrado!")
+            conn.close()
+            return
+
+        try:
+            preco = float(input("Digite o preço do produto: "))
+
+            if preco < 0:
+                print("O preço tem que ser positivo! ")
+                return
+
+        except ValueError:
+            print("Digite um preço válido!")
+            return
+        
+        categoria = int(input("Digite a categoria do produto: "))
+        if not categoria:
+            print("A categoria não pode ficar vazia!")
+            return
+        try:
+            quantidade = int(input("Digite a quantidade disponível: "))
+
+            if quantidade <= 0:
+                print("A quantidade tem que ser maior que zero!")
+                return
+        except ValueError:
+            print("Digite uma quantidade válida!")
+            return
+        
         cursor.execute("""
             INSERT INTO produtos (nome, preco, categoria, quantidade)
             VALUES (?, ?, ?, ?)
