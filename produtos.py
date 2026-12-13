@@ -89,7 +89,16 @@ class Produtos:
         cursor = conn.cursor()
 
         print("===== Busca por ID =====")
-        id_produto = int(input("Digite o ID do produto que quer buscar: "))
+        try:
+            id_produto = int(input("Digite o ID do produto que quer buscar: "))
+
+            if not id_produto:
+                print("Digite um ID para continuar!")
+                return
+            
+        except ValueError:
+            print("Digite um ID válido!")
+            return
 
         cursor.execute("""
             SELECT * FROM produtos
