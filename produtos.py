@@ -127,8 +127,37 @@ class Produtos:
         cursor = conn.cursor()
 
         print("===== Atualizar Preço =====")
-        id = int(input("Digite o ID do produto que quer atualizar o preço: "))
-        preco = float(input("Digite o novo preço: "))
+        try:
+            id = int(input("Digite o ID do produto que quer atualizar o preço: "))
+
+            if not id:
+                print("Digite um ID para continuar!")
+                return
+
+        except ValueError:
+            print("Digite um ID válido!")
+            return
+        
+        cursor.execute("""
+            SELECT id FROM produtos
+            WHERE id = ?
+            """, (id,))
+
+        id_existente = cursor.fetchone()
+
+        if not id_existente:
+            print("ID não encontrado")
+
+        try:    
+            preco = float(input("Digite o novo preço: "))
+
+            if not preco:
+                print("Digite um preço para continuar!")
+                return
+
+        except ValueError:
+            print("Digite um preço válido!")
+            return
 
         cursor.execute("""
             UPDATE produtos SET preco = ?
