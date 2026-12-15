@@ -61,7 +61,7 @@ class Produtos:
             cursor.execute("""
                 INSERT INTO produtos (nome, preco, categoria, quantidade)
                 VALUES (?, ?, ?, ?)
-                """, (nome, preco, categoria, quantidade))
+                """, (nome, preco, categoria, quantidade,))
 
             conn.commit()
 
