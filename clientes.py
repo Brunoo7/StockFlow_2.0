@@ -46,3 +46,22 @@ class Clientes:
                 """, (nome, email, cidade,))
         finally:
             conn.close()
+
+    def listar_clientes(self):
+        conn = conectar()
+        try:
+            cursor = conn.cursor()
+
+            print("===== Clientes =====")
+
+            cursor.execute("""
+                SELECT * FROM clientes
+                """)
+
+            clientes = cursor.fetchall()
+
+            for cliente in clientes:
+                print(cliente)
+
+        finally:
+            conn.close()
