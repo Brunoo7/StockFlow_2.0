@@ -27,9 +27,8 @@ class Clientes:
             cliente_existente = cursor.fetchone()
 
             if cliente_existente:
-                 print("Esse cliente já está cadastrado!")
-                 conn.close()
-                 return
+                print("Esse cliente já está cadastrado!")
+                return
 
             email = input("Digite o email do cliente: ")
             if not email.strip():
@@ -37,13 +36,19 @@ class Clientes:
                 return
 
             cidade = input("Digite a cidade do cliente: ")
-            if not nome.strip():
+            if not cidade.strip():
                 print("A cidade não pode ficar vazia!")
                 return
+            
             cursor.execute("""
                 INSERT INTO clientes (nome, email, cidade)
                 VALUES (?, ?, ?)
                 """, (nome, email, cidade,))
+
+            conn.commit()
+            
+            print("Produto cadastrado com sucesso!")
+
         finally:
             conn.close()
 
@@ -66,41 +71,41 @@ class Clientes:
         finally:
             conn.close()
 
-def buscar_cliente_por_id(self):
-        conn = conectar()
-        try:
-            cursor = conn.cursor()
-
-            print("===== Busca Cliente por ID =====")
+    def buscar_cliente_por_id(self):
+            conn = conectar()
             try:
-                id_cliente = int(input("Digite o ID do cliente que quer buscar: "))
+                cursor = conn.cursor()
 
-                if not id_cliente:
-                    print("Digite um ID para continuar!")
+                print("===== Busca Cliente por ID =====")
+                try:
+                    id_cliente = int(input("Digite o ID do cliente que quer buscar: "))
+
+                    if not id_cliente:
+                        print("Digite um ID para continuar!")
+                        return
+
+                except ValueError:
+                    print("Digite um ID válido!")
                     return
 
-            except ValueError:
-                print("Digite um ID válido!")
-                return
+                cursor.execute("""
+                    SELECT * FROM clientes
+                    WHERE id = ?
+                    """, (id_cliente,))
 
-            cursor.execute("""
-                SELECT * FROM clientes
-                WHERE id = ?
-                """, (id_cliente,))
+                cliente = cursor.fetchone()
 
-            cliente = cursor.fetchone()
+                if cliente:
+                    cliente = Clientes(*cliente)
 
-            if cliente:
-                cliente = Clientes(*cliente)
+                    print(f"""
+                    ID: {cliente.id}
+                    Nome: {cliente.nome}
+                    Email: {cliente.email}
+                    Cidade: {cliente.cidade}
+                    """)
+                else:
+                    print("Cliente não encontrado.")
 
-                print(f"""
-                ID: {cliente.id}
-                Nome: {cliente.nome}
-                Email: {cliente.email}
-                Cidade: {cliente.cidade}
-                """)
-            else:
-                print("Cliente não encontrado.")
-
-        finally:
-            conn.close()
+            finally:
+                conn.close()
