@@ -65,3 +65,42 @@ class Clientes:
 
         finally:
             conn.close()
+
+def buscar_cliente_por_id(self):
+        conn = conectar()
+        try:
+            cursor = conn.cursor()
+
+            print("===== Busca Cliente por ID =====")
+            try:
+                id_cliente = int(input("Digite o ID do cliente que quer buscar: "))
+
+                if not id_cliente:
+                    print("Digite um ID para continuar!")
+                    return
+
+            except ValueError:
+                print("Digite um ID válido!")
+                return
+
+            cursor.execute("""
+                SELECT * FROM clientes
+                WHERE id = ?
+                """, (id_cliente,))
+
+            cliente = cursor.fetchone()
+
+            if cliente:
+                cliente = Clientes(*cliente)
+
+                print(f"""
+                ID: {cliente.id}
+                Nome: {cliente.nome}
+                Email: {cliente.email}
+                Cidade: {cliente.cidade}
+                """)
+            else:
+                print("Cliente não encontrado.")
+
+        finally:
+            conn.close()
