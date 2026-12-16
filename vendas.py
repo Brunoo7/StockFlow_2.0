@@ -1,4 +1,5 @@
 from database import conectar
+from datetime import datetime
 
 class Vendas:
     def __init__(self, id=None, cliente_id=None, produto_id=None, quantidade=None, data_venda=None):
@@ -22,8 +23,8 @@ class Vendas:
 
                 cursor.execute("""
                     SELECT id FROM clientes
-                    WHERE id_cliente = ?
-                    """, (id_cliente))
+                    WHERE id = ?
+                    """, (id_cliente,))
 
                 id_existente = cursor.fetchone()
 
@@ -38,8 +39,8 @@ class Vendas:
 
                 cursor.execute("""
                     SELECT id FROM produtos
-                    WHERE id_produto = ?
-                    """, (id_cliente))
+                    WHERE id = ?
+                    """, (id_produto,))
 
                 id_existente_02 = cursor.fetchone()
 
@@ -53,16 +54,16 @@ class Vendas:
 
             try:
                 quant = int(input("Digite quantas unidades foram vendidas: "))
-                if not quant:
-                    print("Digite uma quantidade para continuar!")
+                if quant <= 0:
+                    print("Digite uma quantidade maior que zero!")
                     return
 
                 cursor.execute("""
                     SELECT quantidade FROM produtos
                     WHERE id = ?
-                    """, (id_produto))
+                    """, (id_produto,))
 
-                quant_disponivel = cursor.fetchone()
+                quant_disponivel = cursor.fetchone()[0]
 
                 if quant_disponivel < quant:
                     print("Estoque insuficiente!")
@@ -71,12 +72,23 @@ class Vendas:
             except ValueError:
                 print("Digite um valor válido!")
                 return
+
+            data = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
             
             cursor.execute("""
-                INSERT INTO vendas (id_cliente, id_produto, quant)
-                VALUES (?, ?, ?)
-                """, (id_cliente, id_produto, quant,))
+                INSERT INTO vendas (cliente_id, produto_id, quantidade, data_venda)
+                VALUES (?, ?, ?, ?)
+                """, (id_cliente, id_produto, quant, data,))
 
+            cursor.execute("""
+                UPDATE produtos
+                SET quantidade = quantidade - ?
+                WHERE id = ?
+                """, (quant, id_produto))
+
+            conn.commit()
+
+            print("Venda registrada com sucesso!")
         finally:
             conn.close()
 
@@ -108,11 +120,12 @@ class Vendas:
                 id_cliente = int(input("Digite o ID do cliente que quer buscar: "))
                 if not id_cliente:
                     print("Digite um ID para continuar")
+                    return
 
                 cursor.execute("""
                     SELECT id FROM clientes
-                    WHERE id_cliente = ?
-                    """, (id_cliente))
+                    WHERE id = ?
+                    """, (id_cliente,))
 
                 id_existente = cursor.fetchone()
 
@@ -122,11 +135,21 @@ class Vendas:
 
             except ValueError:
                 print("Digite um ID válido")
+                return
 
             cursor.execute("""
                 SELECT id FROM vendas
-                WHERE id_cliente = ?
+                WHERE cliente_id = ?
                 """, (id_cliente,))
+
+            vendas = cursor.fetchall()
+
+            if not vendas:
+                print("Este cliente ainda não possui vendas!")
+                return
+
+            for venda in vendas:
+                print(venda)
 
         finally:
             conn.close()
