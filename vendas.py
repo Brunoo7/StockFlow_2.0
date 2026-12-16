@@ -75,25 +75,58 @@ class Vendas:
             cursor.execute("""
                 INSERT INTO vendas (id_cliente, id_produto, quant)
                 VALUES (?, ?, ?)
-                """, (id_cliente, id_produto, quant))
+                """, (id_cliente, id_produto, quant,))
 
         finally:
             conn.close()
 
-def listar_vendas(self):
-    conn = conectar()
+    def listar_vendas(self):
+        conn = conectar()
 
-    try:
-        cursor = conn.cursor()
-        print("===== Vendas =====")
+        try:
+            cursor = conn.cursor()
+            print("===== Vendas =====")
 
-        cursor.execute("""
-            SELECT * FROM vendas
-            """)
-        vendas = cursor.fetchall()
+            cursor.execute("""
+                SELECT * FROM vendas
+                """)
+            vendas = cursor.fetchall()
 
-        for venda in vendas:
-            print(venda)
+            for venda in vendas:
+                print(venda)
 
-    finally:
-        conn.close()
+        finally:
+            conn.close()
+
+    def consultar_venda_cliente(self):
+        conn = conectar()
+        try:
+            cursor = conn.cursor()
+
+            print("===== Consultar as vendas de um cliente =====")
+            try:
+                id_cliente = int(input("Digite o ID do cliente que quer buscar: "))
+                if not id_cliente:
+                    print("Digite um ID para continuar")
+
+                cursor.execute("""
+                    SELECT id FROM clientes
+                    WHERE id_cliente = ?
+                    """, (id_cliente))
+
+                id_existente = cursor.fetchone()
+
+                if not id_existente:
+                    print("ID não encontrado, tente novamente!")
+                    return
+
+            except ValueError:
+                print("Digite um ID válido")
+
+            cursor.execute("""
+                SELECT id FROM vendas
+                WHERE id_cliente = ?
+                """, (id_cliente,))
+
+        finally:
+            conn.close()
