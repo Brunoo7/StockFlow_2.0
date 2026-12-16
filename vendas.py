@@ -79,3 +79,21 @@ class Vendas:
 
         finally:
             conn.close()
+
+def listar_vendas(self):
+    conn = conectar()
+
+    try:
+        cursor = conn.cursor()
+        print("===== Vendas =====")
+
+        cursor.execute("""
+            SELECT * FROM vendas
+            """)
+        vendas = cursor.fetchall()
+
+        for venda in vendas:
+            print(venda)
+
+    finally:
+        conn.close()
