@@ -17,6 +17,7 @@ O sistema permite gerenciar produtos, clientes e vendas, além de fornecer infor
 ## Funcionalidades
 
 ### Produtos
+
 - [x] Cadastro de produtos.
 - [x] Listagem de produtos.
 - [x] Busca por ID.
@@ -27,23 +28,35 @@ O sistema permite gerenciar produtos, clientes e vendas, além de fornecer infor
 - [x] Verificação de produtos duplicados.
 
 ### Clientes
-- [ ] Cadastro de clientes.
-- [ ] Listagem de clientes.
-- [ ] Busca por ID.
+
+- [x] Cadastro de clientes.
+- [x] Listagem de clientes.
+- [x] Busca por ID.
 
 ### Vendas
-- [ ] Registro de vendas.
-- [ ] Consulta de vendas.
-- [ ] Consulta de vendas por cliente.
-- [ ] Atualização automática do estoque.
+
+- [x] Registro de vendas.
+- [x] Listagem de vendas.
+- [x] Consulta de vendas por cliente.
+- [x] Verificação da existência de clientes e produtos.
+- [x] Verificação de estoque disponível.
+- [x] Atualização automática do estoque após uma venda.
+- [x] Registro automático de data e hora da venda.
 
 ### Relatórios
+
 - [ ] Valor total do estoque.
 - [ ] Produtos com estoque baixo.
 - [ ] Faturamento total.
 - [ ] Faturamento por cliente.
 - [ ] Produtos mais vendidos.
 - [ ] Clientes sem compras.
+
+### Interface
+
+- [x] Menu principal.
+- [x] Submenus para gerenciamento de produtos e clientes.
+- [x] Menu de consulta de vendas.
 
 ## Estrutura do projeto
 
@@ -52,9 +65,9 @@ StockFlow/
 │
 ├── main.py
 ├── database.py
-├── produto.py
-├── cliente.py
-├── venda.py
+├── produtos.py
+├── clientes.py
+├── vendas.py
 └── stockflow.db
 ```
 
@@ -63,7 +76,7 @@ StockFlow/
 O projeto utiliza SQLite para armazenar os dados em três tabelas principais:
 
 - **clientes:** informações dos clientes.
-- **produtos:** informações dos produtos e quantidades disponíveis.
+- **produtos:** informações dos produtos, categorias, preços e quantidades disponíveis.
 - **vendas:** registros das vendas realizadas, relacionando clientes e produtos por meio de chaves estrangeiras.
 
 ## Como executar
@@ -98,9 +111,10 @@ Este projeto busca consolidar conhecimentos em:
 - Consultas SQL e relacionamentos entre tabelas.
 - Validação e tratamento de dados.
 - Organização e estruturação de projetos Python.
+- Integração entre Python e SQLite.
 
 ## Status do projeto
 
 **Em desenvolvimento.**
 
-Novas funcionalidades estão sendo implementadas gradualmente, com foco na organização do código e na integração entre Python e SQLite.
+As funcionalidades de gerenciamento de produtos e vendas já foram implementadas. O gerenciamento de clientes e os relatórios ainda estão em desenvolvimento.
