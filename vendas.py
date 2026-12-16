@@ -7,3 +7,75 @@ class Vendas:
         self.produto_id = produto_id
         self.quantidade = quantidade
         self.data_venda = data_venda
+
+    def registrar_venda(self):
+        conn = conectar()
+        try:
+            cursor = conn.cursor()
+
+            print("===== Registrar Venda =====")
+            try:
+                id_cliente = int(input("Digite o ID do cliente que comprou: "))
+                if not id_cliente:
+                    print("Digite um ID para continuar!")
+                    return
+
+                cursor.execute("""
+                    SELECT id FROM clientes
+                    WHERE id_cliente = ?
+                    """, (id_cliente))
+
+                id_existente = cursor.fetchone()
+
+                if not id_existente:
+                    print("ID não encontrado, tente novamente!")
+                    return
+
+                id_produto = int(input("Digite o ID do produto vendido: "))
+                if not id_produto:
+                    print("Digite um ID para continuar!")
+                    return
+
+                cursor.execute("""
+                    SELECT id FROM produtos
+                    WHERE id_produto = ?
+                    """, (id_cliente))
+
+                id_existente_02 = cursor.fetchone()
+
+                if not id_existente_02:
+                    print("ID não encontrado, tente novamente!")
+                    return
+
+            except ValueError:
+                print("Digite um ID válido!")
+                return
+
+            try:
+                quant = int(input("Digite quantas unidades foram vendidas: "))
+                if not quant:
+                    print("Digite uma quantidade para continuar!")
+                    return
+
+                cursor.execute("""
+                    SELECT quantidade FROM produtos
+                    WHERE id = ?
+                    """, (id_produto))
+
+                quant_disponivel = cursor.fetchone()
+
+                if quant_disponivel < quant:
+                    print("Estoque insuficiente!")
+                    return
+                
+            except ValueError:
+                print("Digite um valor válido!")
+                return
+            
+            cursor.execute("""
+                INSERT INTO vendas (id_cliente, id_produto, quant)
+                VALUES (?, ?, ?)
+                """, (id_cliente, id_produto, quant))
+
+        finally:
+            conn.close()
