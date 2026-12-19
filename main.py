@@ -115,7 +115,7 @@ def menu():
                             print("1 - Listar Vendas")
                             print("2 - Consultar vendas de um cliente")
                             print("0 - Sair")
-                            opcao_02 = int(input("Escolha uma opção"))
+                            opcao_02 = int(input("Escolha uma opção: "))
                             match opcao_02:
                                 case 1:
                                     print("===== Listar Vendas =====")
@@ -136,8 +136,51 @@ def menu():
                             print("Opção inválida, tente novamente")
 
                 case 5:
-                    print("===== Relatórios =====")
+                    while True:
+                        try:
+                            print("===== Relatórios =====")
+                            print("1 - Valor Total do Estoque")
+                            print("2 - Produtos Com o Estoque Baixo")
+                            print("3 - Faturamento Total")
+                            print("4 - Faturamento Por Cliente")
+                            print("5 - Produtos Mais Vendidos")
+                            print("6 - Clientes Sem Compras")
+                            print("0 - Sair")
+                            opcao_03 = int(input("Escolha uma opção: "))
+                            match opcao_03:
+                                case 1:
+                                    print("===== Valor Total do Estoque =====")
+                                    prod.valor_total()
 
+                                case 2:                                        
+                                    print("===== Produtos Com o Estoque Baixo =====")
+                                    prod.menos_unidades()
+
+                                case 3:                                        
+                                    print("===== Faturamento Total =====")
+                                    ven.faturamento_total()
+
+                                case 4:                                        
+                                    print("===== Faturamento Por Cliente =====")
+                                    ven.faturamento_cliente
+
+                                case 5:                                        
+                                    print("===== Produtos Mais Vendidos =====")
+                                    ven.produtos_mais_vendidos()
+
+                                case 6:                                        
+                                    print("===== Clientes Sem Compras =====")
+                                    ven.sem_compras()
+
+                                case 0:                    
+                                    print("Saindo...")
+                                    break
+
+                                case _:                    
+                                    print("Opção inválida")
+
+                        except ValueError:
+                            print("Opção inválida, tente novamente")
                 case 0:                                   
                     print("===== Sair =====")
                     print("Saindo...")
