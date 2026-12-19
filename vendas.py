@@ -153,3 +153,23 @@ class Vendas:
 
         finally:
             conn.close()
+
+    def faturamento_total(self):
+        conn = conectar()
+        try:
+            cursor = conn.cursor()
+            cursor.execute("""
+                SELECT SUM(vendas.quantidade * produtos.preco) AS total
+                FROM vendas
+                INNER JOIN clientes
+                    ON vendas.cliente_id = clientes.id
+                INNER JOIN produtos
+                    ON vendas.produto_id = produtos.id
+                """)
+
+            total = cursor.fetchone()[0]
+
+            print(f"O faturamento total é de {total:.2f}")
+            
+        finally:
+            conn.close()
