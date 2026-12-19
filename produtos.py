@@ -282,9 +282,12 @@ class Produtos:
                 FROM produtos
                 """)
 
-            valor = cursor.fetchone()
+            valor = cursor.fetchone()[0]
 
-            print(valor)
+            if valor is None:
+                valor = 0
+
+            print(f"O valor total do estoque é: {valor:.2f}")
             
         finally:
             conn.close()
@@ -294,13 +297,14 @@ class Produtos:
         try:
             cursor = conn.cursor()
             cursor.execute("""
-                SELECT produtos.quantidade
+                SELECT produtos.nome, produtos.quantidade
                 FROM produtos
                 WHERE quantidade < 10
                 """)
 
             produtos = cursor.fetchall()
 
-            print(produtos)
+            for produto in produtos:
+                print(f"Produto: {produto[0]} | Quantidade: {produto[1]}")
         finally:
             conn.close()
