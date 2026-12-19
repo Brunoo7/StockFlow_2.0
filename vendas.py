@@ -207,12 +207,12 @@ class Vendas:
         try:
             cursor = conn.cursor()
             cursor.execute("""
-                SELECT produtos.nome, vendas.produto_id, vendas.quantidade
+                SELECT produtos.nome, vendas.produto_id, SUM(vendas.quantidade) AS total
                 FROM vendas
                 INNER JOIN produtos
                     ON vendas.produto_id = produtos.id
                 GROUP BY produtos.id
-                ORDER BY quantidade
+                ORDER BY total DESC
                 LIMIT 5
                 """)
 
@@ -223,7 +223,7 @@ class Vendas:
                 return
 
             for produto in produtos:
-                print(f"Produto: {produto[0]} | Quantidade: {produto[1]:.2f}")
+                print(f"Produto: {produto[0]} | Quantidade: {produto[2]:.2f}")
 
         finally:
             conn.close()
@@ -233,11 +233,11 @@ class Vendas:
         try:
             cursor = conn.cursor()
             cursor.execute("""
-                SELECT clientes.nome, vendas.cliente_id
-                FROM vendas
-                INNER JOIN clientes
-                    ON vendas.cliente_id = clientes.id
-                WHERE clientes.id IS NULL
+                SELECT clientes.nome, clientes.id
+                FROM clientes
+                LEFT JOIN vendas
+                    ON clientes.id = vendas.cliente_id
+                WHERE vendas.cliente_id IS NULL
                 """)
             
             clientes = cursor.fetchall()
@@ -247,7 +247,7 @@ class Vendas:
                 return
 
             for cliente in clientes:
-                print(f"O cliente: {cliente} não comprou nada ")
+                print(f"O cliente: {cliente[0]} não comprou nada ")
 
         finally:
             conn.close()
