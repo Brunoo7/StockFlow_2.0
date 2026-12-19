@@ -304,6 +304,10 @@ class Produtos:
 
             produtos = cursor.fetchall()
 
+            if not produtos:
+                print("Nenhum produto com estoque baixo.")
+                return
+
             for produto in produtos:
                 print(f"Produto: {produto[0]} | Quantidade: {produto[1]}")
         finally:
