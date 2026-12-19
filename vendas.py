@@ -161,8 +161,6 @@ class Vendas:
             cursor.execute("""
                 SELECT SUM(vendas.quantidade * produtos.preco) AS total
                 FROM vendas
-                INNER JOIN clientes
-                    ON vendas.cliente_id = clientes.id
                 INNER JOIN produtos
                     ON vendas.produto_id = produtos.id
                 """)
@@ -170,6 +168,29 @@ class Vendas:
             total = cursor.fetchone()[0]
 
             print(f"O faturamento total é de {total:.2f}")
-            
+
+        finally:
+            conn.close()
+
+    def faturamento_cliente(self):
+        conn = conectar()
+        try:
+            cursor = conn.cursor()
+            cursor.execute("""
+                SELECT clientes.nome, SUM(vendas.quantidade * produtos.preco) AS total
+                FROM vendas
+                INNER JOIN clientes
+                    ON vendas.cliente_id = clientes.id
+                INNER JOIN produtos
+                    ON vendas.produto_id = produtos.id
+                GROUP BY clientes.id
+                ORDER BY total DESC
+                """)
+
+            clientes = cursor.fetchall()
+
+            for cliente in clientes:
+                print(f"Cliente: {cliente[0]} | Faturamento: {cliente[1]:.2f}")
+                
         finally:
             conn.close()
