@@ -272,3 +272,19 @@ class Produtos:
 
         finally:
             conn.close()
+
+    def valor_total(self):
+        conn = conectar()
+        try:
+            cursor = conn.cursor()
+            cursor.execute("""
+                SELECT SUM(produtos.preco * produtos.quantidade) AS total
+                FROM produtos
+                """)
+
+            valor = cursor.fetchone()
+
+            print(valor)
+            
+        finally:
+            conn.close()
