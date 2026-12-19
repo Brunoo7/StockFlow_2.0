@@ -167,6 +167,9 @@ class Vendas:
 
             total = cursor.fetchone()[0]
 
+            if total is None:
+                total = 0
+
             print(f"O faturamento total é de {total:.2f}")
 
         finally:
@@ -189,8 +192,12 @@ class Vendas:
 
             clientes = cursor.fetchall()
 
+            if not clientes:
+                print("Nenhuma venda registrada.")
+                return
+
             for cliente in clientes:
                 print(f"Cliente: {cliente[0]} | Faturamento: {cliente[1]:.2f}")
-                
+
         finally:
             conn.close()
