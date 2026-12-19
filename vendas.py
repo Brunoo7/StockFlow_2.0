@@ -201,3 +201,28 @@ class Vendas:
 
         finally:
             conn.close()
+
+    def produtos_mais_vendidos(self):
+        conn = conectar()
+        try:
+            cursor = conn.cursor()
+            cursor.execute("""
+                SELECT produtos.nome, vendas.produto_id, vendas.quantidade
+                FROM vendas
+                INNER JOIN produtos
+                    ON vendas.produto_id = produtos.id
+                GROUP BY produtos.id
+                ORDER BY quantidade
+                LIMIT 5
+                """)
+
+            produtos = cursor.fetchall()
+
+            if not produtos:
+                print("Sem vendas!")
+
+            for produto in produtos:
+                print(f"Produto: {produtos[0]} | Quantidade: {produtos[1]:.2f}")
+
+        finally:
+            conn.close()
