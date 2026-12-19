@@ -288,3 +288,19 @@ class Produtos:
             
         finally:
             conn.close()
+
+    def menos_unidades(self):
+        conn = conectar()
+        try:
+            cursor = conn.cursor()
+            cursor.execute("""
+                SELECT produtos.quantidade
+                FROM produtos
+                WHERE quantidade < 10
+                """)
+
+            produtos = cursor.fetchall()
+
+            print(produtos)
+        finally:
+            conn.close()
