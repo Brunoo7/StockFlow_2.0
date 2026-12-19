@@ -162,7 +162,7 @@ def menu():
 
                                 case 4:                                        
                                     print("===== Faturamento Por Cliente =====")
-                                    ven.faturamento_cliente
+                                    ven.faturamento_cliente()
 
                                 case 5:                                        
                                     print("===== Produtos Mais Vendidos =====")

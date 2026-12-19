@@ -1,12 +1,12 @@
 # StockFlow
 
-Sistema de gerenciamento de estoque e vendas desenvolvido em Python e SQLite.
+Sistema de gerenciamento de estoque, clientes e vendas desenvolvido em Python e SQLite.
 
 ## Sobre o projeto
 
 O StockFlow é um projeto de portfólio desenvolvido com o objetivo de aplicar conhecimentos de programação orientada a objetos, manipulação de bancos de dados relacionais e operações CRUD.
 
-O sistema permite gerenciar produtos, clientes e vendas, além de fornecer informações sobre o estoque e o desempenho comercial.
+O sistema permite gerenciar produtos, clientes e vendas, além de gerar relatórios sobre o estoque e o desempenho comercial.
 
 ## Tecnologias utilizadas
 
@@ -45,23 +45,24 @@ O sistema permite gerenciar produtos, clientes e vendas, além de fornecer infor
 
 ### Relatórios
 
-- [ ] Valor total do estoque.
-- [ ] Produtos com estoque baixo.
-- [ ] Faturamento total.
-- [ ] Faturamento por cliente.
-- [ ] Produtos mais vendidos.
-- [ ] Clientes sem compras.
+- [x] Valor total do estoque.
+- [x] Produtos com estoque baixo.
+- [x] Faturamento total.
+- [x] Faturamento por cliente.
+- [x] Produtos mais vendidos.
+- [x] Clientes sem compras.
 
 ### Interface
 
 - [x] Menu principal.
 - [x] Submenus para gerenciamento de produtos e clientes.
 - [x] Menu de consulta de vendas.
+- [x] Menu de relatórios.
 
 ## Estrutura do projeto
 
 ```text
-StockFlow/
+StockFlow_2.0/
 │
 ├── main.py
 ├── database.py
@@ -84,13 +85,13 @@ O projeto utiliza SQLite para armazenar os dados em três tabelas principais:
 1. Clone o repositório:
 
 ```bash
-git clone https://github.com/Brunoo/StockFlow.git
+git clone https://github.com/Brunoo7/StockFlow_2.0.git
 ```
 
 2. Entre na pasta do projeto:
 
 ```bash
-cd StockFlow
+cd StockFlow_2.0
 ```
 
 3. Execute o programa:
@@ -99,7 +100,7 @@ cd StockFlow
 python main.py
 ```
 
-O banco de dados será utilizado para armazenar as informações do sistema.
+O banco de dados SQLite será utilizado para armazenar as informações do sistema.
 
 ## Objetivos de aprendizado
 
@@ -109,12 +110,13 @@ Este projeto busca consolidar conhecimentos em:
 - Operações CRUD.
 - Manipulação de bancos de dados relacionais.
 - Consultas SQL e relacionamentos entre tabelas.
+- JOIN, GROUP BY e funções de agregação.
 - Validação e tratamento de dados.
 - Organização e estruturação de projetos Python.
 - Integração entre Python e SQLite.
 
 ## Status do projeto
 
-**Em desenvolvimento.**
+**Concluído.**
 
-As funcionalidades de gerenciamento de produtos e vendas já foram implementadas. O gerenciamento de clientes e os relatórios ainda estão em desenvolvimento.
+O StockFlow foi desenvolvido como projeto de aprendizado e portfólio, reunindo funcionalidades de gerenciamento de produtos, clientes, vendas e relatórios utilizando Python e SQLite.
