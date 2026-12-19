@@ -220,9 +220,34 @@ class Vendas:
 
             if not produtos:
                 print("Sem vendas!")
+                return
 
             for produto in produtos:
-                print(f"Produto: {produtos[0]} | Quantidade: {produtos[1]:.2f}")
+                print(f"Produto: {produto[0]} | Quantidade: {produto[1]:.2f}")
+
+        finally:
+            conn.close()
+
+    def sem_compras(self):
+        conn = conectar()
+        try:
+            cursor = conn.cursor()
+            cursor.execute("""
+                SELECT clientes.nome, vendas.cliente_id
+                FROM vendas
+                INNER JOIN clientes
+                    ON vendas.cliente_id = clientes.id
+                WHERE clientes.id IS NULL
+                """)
+            
+            clientes = cursor.fetchall()
+
+            if not clientes:
+                print("Não há clientes sem compras")
+                return
+
+            for cliente in clientes:
+                print(f"O cliente: {cliente} não comprou nada ")
 
         finally:
             conn.close()
