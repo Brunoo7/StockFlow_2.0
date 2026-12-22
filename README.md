@@ -64,6 +64,7 @@ O sistema permite gerenciar produtos, clientes e vendas, além de gerar relatór
 ```text
 StockFlow_2.0/
 │
+├──.gitignore
 ├── main.py
 ├── database.py
 ├── produtos.py
